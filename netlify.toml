@@ -1,0 +1,25 @@
+[build]
+  command = "pnpm build"
+  functions = "dist"
+  publish = "dist/public"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["mysql2", "express", "socket.io"]
+
+[dev]
+  command = "pnpm dev"
+  port = 5173
+  targetPort = 3000
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
